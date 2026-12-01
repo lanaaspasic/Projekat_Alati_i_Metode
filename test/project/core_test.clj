@@ -108,3 +108,53 @@
 
       (user-logs [] 5)
       => [])
+
+      (fact
+        (movie-average-rating [{:movie-id 1 :rating 5}
+                               {:movie-id 1 :rating 3}
+                               {:movie-id 2 :rating 4}] 1)
+        => 4.0
+
+        (movie-average-rating [{:movie-id 2 :rating 4}] 1)
+        => 0.0)
+
+      (fact
+        (let [m1 {:id 1 :title "Inception"}
+              m2 {:id 2 :title "Titanic"}
+              m3 {:id 3 :title "Avatar"}
+              logs [{:movie-id 1 :rating 5}
+                    {:movie-id 2 :rating 2}
+                    {:movie-id 3 :rating 4}]]
+          (top-rated-movies [m1 m2 m3] logs 2)
+          => [m1 m3]))
+
+      (fact
+        (let [movie {:id 1 :title "Inception"}
+              logs [{:movie-id 1 :rating 5} {:movie-id 1 :rating 3}]]
+          (movie-stats movie logs)
+          => {:id 1 :title "Inception" :log-count 2 :average-rating 4.0}))
+
+      (fact
+        (let [m1 {:id 1 :release-year 2010}
+              m2 {:id 2 :release-year 2010}
+              m3 {:id 3 :release-year 1997}]
+          (group-movies-by-year [m1 m2 m3])
+          => {2010 [m1 m2]
+              1997 [m3]}))
+
+      (fact
+        (let [m1 {:id 1 :genres ["Sci-Fi" "Action"]}
+              m2 {:id 2 :genres ["Sci-Fi" "Drama"]}
+              m3 {:id 3 :genres ["Romance"]}
+              logs [{:user-id 10 :movie-id 1 :rating 5.0}
+                    {:user-id 10 :movie-id 2 :rating 4.5}
+                    {:user-id 10 :movie-id 3 :rating 2.0}]]
+          (user-favorite-genre logs [m1 m2 m3] 10)
+          => "Sci-Fi"))
+
+      (fact
+        (let [l1 {:id 1 :watched-date "2026-10-01"}
+              l2 {:id 2 :watched-date "2026-11-15"}
+              l3 {:id 3 :watched-date "2026-10-20"}]
+          (recent-reviews [l1 l2 l3] 2)
+          => [l2 l3]))
